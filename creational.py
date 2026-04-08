@@ -62,3 +62,106 @@ if __name__ == "__main__":
         "bic": "BNPAFRPP"
     })
     print(result)
+
+    #Builder
+    def create_employee(
+    first_name: str,
+    last_name: str,
+    email: str,
+    department: str,
+    position: str,
+    salary: float,
+    start_date: str,
+    manager_id: int = None,
+    phone: str = None,
+    address: str = None,
+    emergency_contact: str = None,
+    has_parking: bool = False,
+    has_laptop: bool = False,
+    has_vpn_access: bool = False,
+    has_admin_rights: bool = False,
+    office_location: str = None,
+    contract_type: str = "permanent"
+):
+    """
+    Create an employee record - current implementation with bad practices
+    """
+    employee = {
+        "first_name": first_name,
+        "last_name": last_name,
+        "email": email,
+        "department": department,
+        "position": position,
+        "salary": salary,
+        "start_date": start_date,
+        "manager_id": manager_id,
+        "phone": phone,
+        "address": address,
+        "emergency_contact": emergency_contact,
+        "has_parking": has_parking,
+        "has_laptop": has_laptop,
+        "has_vpn_access": has_vpn_access,
+        "has_admin_rights": has_admin_rights,
+        "office_location": office_location,
+        "contract_type": contract_type
+    }
+
+    # Validation scattered here
+    if not first_name or not last_name:
+        raise ValueError("Name is required")
+    if not email or "@" not in email:
+        raise ValueError("Valid email is required")
+    if salary < 0:
+        raise ValueError("Salary cannot be negative")
+
+    return employee
+
+
+# Usage - hard to read, easy to make mistakes
+if __name__ == "__main__":
+    # Developer with full access
+    dev = create_employee(
+        "John",
+        "Doe",
+        "john.doe@company.com",
+        "Engineering",
+        "Senior Developer",
+        75000,
+        "2024-01-15",
+        None,
+        "+33612345678",
+        None,
+        None,
+        False,
+        True,
+        True,
+        True,
+        "Paris HQ",
+        "permanent"
+    )
+
+    # Intern with minimal access
+    intern = create_employee(
+        "Jane",
+        "Smith",
+        "jane.smith@company.com",
+        "Marketing",
+        "Intern",
+        15000,
+        "2024-02-01",
+        42,
+        None,
+        None,
+        None,
+        False,
+        True,
+        False,
+        False,
+        "Paris HQ",
+        "internship"
+    )
+
+    print(dev)
+    print(intern)
+
+    

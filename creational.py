@@ -164,4 +164,51 @@ if __name__ == "__main__":
     print(dev)
     print(intern)
 
-    
+    # Singleton
+    import json
+
+# config.py
+def load_config():
+    """Load config from file - called everywhere in the codebase"""
+    with open("config.json", "r") as f:
+        return json.load(f)
+
+
+# database.py
+def connect_database():
+    config = load_config()  # Loaded again
+    db_host = config["database"]["host"]
+    db_port = config["database"]["port"]
+    print(f"Connecting to database at {db_host}:{db_port}")
+
+
+# email_service.py
+def send_email(to: str, subject: str):
+    config = load_config()  # Loaded again
+    smtp_host = config["email"]["smtp_host"]
+    sender = config["email"]["sender"]
+    print(f"Sending email from {sender} via {smtp_host}")
+
+
+# payment_service.py
+def process_payment(amount: float):
+    config = load_config()  # Loaded again
+    api_key = config["payment"]["api_key"]
+    environment = config["payment"]["environment"]
+    print(f"Processing {amount}€ in {environment} mode")
+
+
+# app.py
+def start_application():
+    config = load_config()  # Loaded again
+    app_name = config["app"]["name"]
+    debug = config["app"]["debug"]
+    print(f"Starting {app_name} (debug={debug})")
+
+
+# Usage - config loaded 4 times for a single request
+if __name__ == "__main__":
+    start_application()
+    connect_database()
+    send_email("user@test.com", "Welcome")
+    process_payment(99.99)
